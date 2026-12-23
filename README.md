@@ -1,73 +1,82 @@
-# Generador de Números Pseudoaleatorios en FPGA
+# Generador de números pseudoaleatorios en FPGA
 
-Proyecto de Sistemas Digitales basado en la implementación de un generador de números pseudoaleatorios en FPGA utilizando un Registro de Desplazamiento de Retroalimentación Lineal (LFSR) de tipo Galois.
+> Dado digital en VHDL basado en un registro LFSR de Galois de 16 bits.
 
-El sistema fue desarrollado en VHDL e incluye una máquina de estados, un divisor de frecuencia, la lógica del LFSR y la visualización del resultado en un display de 7 segmentos.
+| Materia o contexto | Año | Equipo | Plataforma |
+|---|---|---|---|
+| Sistemas Digitales 1 | 2024 | 2 personas | FPGA |
 
-## Tecnologías utilizadas
+<p align="center">
+  <img src="media/fpga-display.jpg" alt="Resultado del dado digital en la FPGA" width="480">
+</p>
 
-- FPGA
-- VHDL
-- LFSR de Galois
-- Máquina de estados
-- Test Bench
-- Simulación digital
+## Descripción
 
-## Funcionamiento
+El diseño genera números pseudoaleatorios del 1 al 6 y los muestra en un display de 7 segmentos. La secuencia se obtiene con un registro de desplazamiento con retroalimentación lineal, una estructura de baja complejidad y fácil de sintetizar en hardware.
 
-El generador utiliza un LFSR de 16 bits con retroalimentación mediante operaciones XOR.
+## Características principales
 
-El sistema es controlado mediante las señales:
-
-- `run`
-- `stop`
-- `reset`
-
-La secuencia generada se procesa y se muestra mediante un display de 7 segmentos.
+- LFSR de Galois de 16 bits con retroalimentación XOR.
+- Máquina de cuatro estados controlada por `run`, `stop` y `reset`.
+- Divisor de frecuencia para actualizar el valor a un ritmo visible.
+- Decodificador para display de 7 segmentos.
+- Test bench para la verificación funcional.
 
 ## Arquitectura
 
-El diseño incluye:
+```mermaid
+flowchart LR
+    BTN[run / stop / reset] --> FSM[Máquina de estados]
+    CLK[Reloj] --> DIV[Divisor de frecuencia]
+    FSM -->|Habilitación| LFSR[LFSR de Galois de 16 bits]
+    DIV --> LFSR
+    LFSR -->|3 bits| DEC[Decodificador]
+    DEC --> DISP[Display de 7 segmentos]
+```
 
-- LFSR de Galois de 16 bits
-- Divisor de frecuencia
-- Máquina de estados
-- Lógica de control
-- Decodificación para display de 7 segmentos
+## Tecnologías
 
-## Simulación
+| Área | Herramientas |
+|---|---|
+| Diseño digital | VHDL |
+| Verificación | Test bench, simulación funcional |
+| Hardware | FPGA con display de 7 segmentos |
 
-Se desarrolló un test bench para verificar el funcionamiento del sistema antes de su implementación física en FPGA.
+## Estructura del repositorio
 
-## Implementación
+```text
+fpga-random-number-generator/
+├── src/random_generator.vhd
+├── simulation/random_generator_tb.vhd
+├── docs/Project_Report.pdf
+└── media/
+```
 
-El diseño fue implementado finalmente en una FPGA, obteniendo correctamente distintos valores pseudoaleatorios visibles en el display.
+## Puesta en marcha
 
-## Archivos
+1. Crear un proyecto en el entorno de la FPGA y agregar `src/random_generator.vhd`.
+2. Simular el diseño con `simulation/random_generator_tb.vhd`.
+3. Asignar los pines de reloj, botones y display según la placa, y programar la FPGA.
 
-Código principal:
+## Resultados
 
-`src/random_generator.vhd`
+La simulación confirmó la secuencia esperada y la FPGA mostró distintos valores pseudoaleatorios en el display.
 
-Test bench:
-
-`simulation/random_generator_tb.vhd`
+<p align="center">
+  <img src="media/test-bench.jpg" alt="Simulación del test bench" width="640">
+</p>
 
 ## Documentación
 
-El informe completo del proyecto está disponible aquí:
-
-[Ver informe del proyecto](docs/Project_Report.pdf)
+- [Informe completo del proyecto (PDF)](docs/Project_Report.pdf)
 
 ## Autores
 
-- Victor Curiel
-- Ximena Quenhan
+- Victor Gabriel Curiel Gonzalez
+- Ximena Lujan Quenhan Riveros
 
-Universidad Nacional de Asunción  
-Facultad de Ingeniería  
-Ingeniería Mecatrónica
+Ingeniería Mecatrónica, Facultad de Ingeniería, Universidad Nacional de Asunción (FIUNA).
 
 ## Licencia
 
-Este proyecto está distribuido bajo la licencia MIT.
+Distribuido bajo la licencia [MIT](LICENSE).
